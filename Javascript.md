@@ -188,6 +188,7 @@ a.length // --> 101'<br>
 typeof(a[90])  //--> undefined
 ```
 
+
 > 반복문
 ```javascript
 var i = 0; i < a.length; i++) {
@@ -202,6 +203,7 @@ a.forEach(function(currentValue, index, array) {
     console.log(currentValue + " : " + index)
 })
 ```
+
 
 ### 함수
 
@@ -218,6 +220,7 @@ add(2, 3, 4); // 5
 // 처음의 두 수가 더해집니다. 4는 무시됨
 ```
 
+
 > arguments
 ```javascript
 function avg() {
@@ -229,6 +232,7 @@ function avg() {
 }
 avg(2, 3, 4, 5); // 3.5
 ```
+
 
 > Rest 파라미터 연산자
 ```javascript
@@ -242,6 +246,7 @@ function avg(...args) {
 avg(2, 3, 4, 5); // 3.5
 ```
 
+
 > apply()의 두번째 파라미터 활용. --> 배열을 Rest 파라미터로 변경
 ```javascript
 avg.apply(null, [2, 3, 4, 5])
@@ -249,3 +254,178 @@ avg.apply(null, [2, 3, 4, 5])
 
 
 
+> 익명 함수
+> 아무곳에나 함수 정의를 넣을 수 있음.
+```javascript
+var avg = function() {
+    var sum = 0;
+    for (var i = 0, j = arguments.length; i < j; i++) {
+        sum += arguments[i];
+    }
+    return sum / arguments.length;
+}
+avg(1,2,3) // 2
+```
+
+
+>IIFEs (Immediately Invoked Function Expressions: 즉시 실행 함수 표현)
+```javascript
+var charsInBody = (function counter(elm) {
+  if (elm.nodeType == 3) { // TEXT_NODE
+    return elm.nodeValue.length;
+  }
+  var count = 0;
+  for (var i = 0, child; child = elm.childNodes[i]; i++) {
+    count += counter(child);
+  }
+  return count;
+})(document.body);
+```
+
+
+### this 키워드
+
+* this는 현재 객체를 참조
+* 객체에서 dot 표기법이나 bracket 표기법을 사용해서 부른 경우, 해당 객체가 this가 됩니다. 
+* 해당 호출에서 dot 표기법을 사용하지 않은 경우, this는 **전역 객체**를 참조하게 됩니다.
+
+```javascript
+function makePerson(first, last) {
+  return {
+    first: first,
+    last: last,
+    fullName: function() {
+      return this.first + ' ' + this.last;
+    },
+    fullNameReversed: function() {
+      return this.last + ', ' + this.first;
+    }
+  };
+}
+
+var s = makePerson('Simon', 'Willison');
+s.fullName(); // "Simon Willison"
+s.fullNameReversed(); // "Willison, Simon"
+```
+
+```javascript
+var s = makePerson('Simon', 'Willison');
+s.fullName(); //"Simon Willison"
+
+var fullName = s.fullName;
+fullName(); // undefined undefined
+
+var first = "ss", last = "park";
+fullName(); // ss park
+```
+ 
+
+```javascript
+function Person(first, last) {
+  this.first = first;
+  this.last = last;
+  this.fullName = function() {
+    return this.first + ' ' + this.last;
+  };
+  this.fullNameReversed = function() {
+    return this.last + ', ' + this.first;
+  };
+}
+var s = new Person('Simon', 'Willison');
+```
+> 여기서 new라는 또다른 키워드를 도입했습니다. new는 this와 깊게 연관되어 있습니다. 새로운 빈 객체를 만든 다음 지정된 함수를 불러 새로운 객체를 this 에 설정합니다. this로 지정된 함수는 값을 반환하지 않고 단지 this 객체를 수정한다는 것을 명심하세요. this 객체를 호출하는 곳으로 반환하는 것은  new 입니다. 'new' 에 의해 호출되도록 설계된 함수는 컨스트럭터 함수라고 불립니다. 일반적으로 이러한 함수의 첫자를 대문자로 써서 new로 불릴 컨스트럭터 함수임을 나타냅니다.
+> 매번 person 계열의 객체를 만들 때마다 내부에서 2개의 새로운 함수 객체를 만들고 있습니다
+
+ 
+
+```javascript
+function Person(first, last) {
+  this.first = first;
+  this.last = last;
+}
+Person.prototype.fullName = function() {
+  return this.first + ' ' + this.last;
+};
+Person.prototype.fullNameReversed = function() {
+  return this.last + ', ' + this.first;
+};
+```
+
+
+> JavaScript의 빌트인 객체의 prototype에도 뭔가를 더 추가할 수 있습니다
+```javascript
+var s = "Simon";
+s.reversed(); // TypeError on line 1: s.reversed is not a function
+
+String.prototype.reversed = function() {
+    var r = "";
+    for (var i = this.length - 1; i >= 0; i--) {
+        r += this[i];
+    }
+    return r;
+};
+
+s.reversed(); // nomiS
+
+"This can now be reversed".reversed(); // desrever eb won nac sihT
+```
+
+> Object.prototype 이며 toString() 메소드의 프로토타입 체인
+```javascript
+var s = new Person("Simon", "Willison");
+s.toString(); // [object Object]
+
+Person.prototype.toString = function() {
+  return '<Person: ' + this.fullName() + '>';
+}
+
+s.toString(); // "<Person: Simon Willison>"
+```
+
+> apply(). 함수 호출
+```javascript
+function trivialNew(constructor, ...args) {
+    var o = {}; // 빈 객체를 생성
+    constructor.apply(o, args);
+    return o;
+}
+var bill = trivialNew(Person, 'William', 'Orange');
+// === var bill = new Person('William', 'Orange');
+```
+
+> call() : this 재지정
+```javascript
+function lastNameCaps() {
+  return this.last.toUpperCase();
+}
+var s = new Person('Simon', 'Willison');
+lastNameCaps.call(s);
+// 위의 구문은 다음과 같습니다:
+s.lastNameCaps = lastNameCaps;
+s.lastNameCaps();
+```
+
+
+### 내장 함수
+
+```javascript
+function parentFunc() {
+    var a = 1;
+
+    function nestedFunc() {
+        var b = 4; // parentFunc은 사용할 수 없는 변수
+        return a + b;
+    }
+    return nestedFunc();  // 5
+}
+
+```
+> 좀 더 유지관리가 쉬운 코드를 작성하고자 할때 이 특성이 굉장히 유용합니다. 한개 혹은 두개의 정도의 함수에서만 호출되며 전체 코드중 다른 부분에서는 사용처가 없는 함수라면 그 함수내에 해당 함수를 중첩시키는 것이 좋습니다. 이렇게 전역 범위 함수의 갯수를 늘리지 않도록 하는 것은 언제나 좋은 습관입니다.
+
+
+
+### 클로져 (Closures)
+
+
+```javascript
+```
