@@ -55,7 +55,7 @@ isNaN(NaN); // true
 ```
 parseFloat('10.2abc') //10.2
 parseInt('10.2abc') //10 
-'+ '10.2abc' // NaN
++ '10.2abc' // NaN
 ```
 > parseInt() 와 parseFloat() 함수는 숫자로 아닌 문자가 나올때까지 문자열을 파싱하여 그 지점까지 파싱된 숫자를 반환
 > 그런데 +연산자는 중간에 유효하지 않은 문자가 있으면 그대로 문자열을 NaN 으로 그냥 변환
@@ -63,22 +63,22 @@ parseInt('10.2abc') //10
 
 ### 기타 타입
 
-**null** : 의도적으로 값이 없음을 가리키는 '객체' 타입의 객체
+* **null** : 의도적으로 값이 없음을 가리키는 '객체' 타입의 객체
 
-**undefined** : 초기화되지 않은 값 — 아직 어떤 값도 주어지않은(할당되지않은) 변수임을 가리키는 '정의되지 않음' 타입의 객체
+* **undefined** : 초기화되지 않은 값 — 아직 어떤 값도 주어지않은(할당되지않은) 변수임을 가리키는 '정의되지 않음' 타입의 객체
 
-**Boolean** : false, 0, 빈 문자열 (""), 수가 아님을 뜻하는 NaN, null, 와 undefined은 모두 false, 그외 모두 true
+* **Boolean** : false, 0, 빈 문자열 (""), 수가 아님을 뜻하는 NaN, null, 와 undefined은 모두 false, 그외 모두 true
 
 
 ### 변수 (Variables)
 
 새로운 변수는 let, const, var 키워드로 선언됩니다.
 
-**let** : 블록 유효 범위 변수를 선언. 
+* **let** : 블록 유효 범위 변수를 선언. 
 
-**const** : 값이 변경되지 않는 변수를 선언
+* **const** : 값이 변경되지 않는 변수를 선언
 
-**var** : 일반적인 변수 선언 키워드. 변수가 선언 된 함수 블록에서 사용
+* **var** : 일반적인 변수 선언 키워드. 변수가 선언 된 함수 블록에서 사용
 
 
 ### 연산자 (Operators)
@@ -132,7 +132,8 @@ switch(3+3) { case (1+5):  //표현식. (===)연산자로 비교
 ```
 
 
-###객체 (Objects)
+### 객체 (Objects)
+
 JavaScript 객체는 간단히 이름-값 쌍(name-value pairs)의 모임입니다. 
 Java 의 HashMaps 와 비슷하다
 
@@ -443,3 +444,8 @@ add20(7); // 27
 
 > Closures 잘못 사용하면 메모리 누수 발생(특히 IE). --> 참조 제거 필요(ex : add5 = null)
 
+
+
+
+
+출처 : https://developer.mozilla.org/ko/docs/A_re-introduction_to_JavaScript
