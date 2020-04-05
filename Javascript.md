@@ -114,7 +114,38 @@ switch 문은 숫자나 문자열을 기반으로 다중 분기
 
 
 
+###객체 (Objects)
+JavaScript 객체는 간단히 이름-값 쌍(name-value pairs)의 모임입니다. 
+Java 의 HashMaps 와 비슷하다
 
+"값"은 객체를 포함하여 아무 JavaScript 값이 될 수 있는 반면, 
+"이름" 부분은 JavaScript 문자열 입니다. 
+
+빈 객체를 생성하는데 두가지 방법
+> `var obj = new Object();` <br>
+> `var obj = {};  //객체 리터럴 구문 이라 부르며, JSON 구문의 핵심이다.` <br>
+
+객체의 key는 생성시의 대괄호 표기법(bracket notation)으로 정의될수 있습니다. 그냥 var userPhone = {}; userPhone[phoneType] = 12345. 처럼 표기하는 방법 대신 {[phoneType]: 12345} 와 같은 사용법도 가능
+
+프로토타입 기반 프로그래밍은 클래스가 존재하지 않는 객체지향 프로그래밍의 한가지 스타일.
+class문을 흔하게 볼 수 있는 C++이나 자바와는 달리 자바스크립트는 class문이 포함되지 않은 프로토타입 기반 언어이다. 
+이로인해 때때로 class 기반 언어에 익숙한 프로그래머들은 혼란을 일으킨다. 
+
+자바스크립트에서는 function을 class로서 사용
+
+> `function Person() { }   //클래스 정의` <br>
+> `var person1 = new Person();  //인스턴스 생성` <br>
+> `var person2 = new Person();  //인스턴스 생성` <br>
+
+
+
+> `var me = Object.create(Person);  //인스턴스 생성` <br>
+
+### 배열 (Arrays)
+
+
+
+> `` <br>
 > `` <br>
 > `` <br>
 > `` <br>
