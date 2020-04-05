@@ -28,28 +28,38 @@ JavaScript는 함수형 프로그래밍도 지원합니다. 함수는 객체이�
 </ul>
 
 ### 수 (Numbers)
-> `0.1 + 0.2 = 0.30000000000000004`<br>
 
-> `parseInt('123', 10); // 123` <br>
-> `parseInt('010', 10); // 10` <br>
+`0.1 + 0.2 = 0.30000000000000004`
 
-> `parseInt('0x10'); // 16` <br>
+```
+parseInt('123', 10); // 123
+parseInt('010', 10); // 10
+```
+
+`parseInt('0x10'); // 16`
 > "0x"로 시작하는 문자열은 16진수로 취급
 
-> `parseInt('hello', 10); // NaN` <br>
-> `NaN + 5; // NaN` <br>
-> `isNaN(NaN); // true` <br>
+```
+parseInt('hello', 10); // NaN
+NaN + 5; // NaN
+isNaN(NaN); // true
+```
 > 문자열이 수가 아닌 경우 NaN ("Not a Number" (수가 아님)을 줄인 약자)로 불리는 특별한 값을 돌려줍니다.
 
-> ` 1 / 0; //  Infinity` <br>
-> `-1 / 0; // -Infinity` <br>
+```
+ 1 / 0; //  Infinity
+-1 / 0; // -Infinity
+```
 > 내장 함수 isFinite()를 사용하여 Infinity, -Infinity 및 NaN 값을 테스트 할 수 있습니다.
 
-> `parseFloat('10.2abc') //10.2` <br>
-> `parseInt('10.2abc') //10 `<br>
-> `'+ '10.2abc' // NaN`<br>
+```
+parseFloat('10.2abc') //10.2
+parseInt('10.2abc') //10 
+'+ '10.2abc' // NaN
+```
 > parseInt() 와 parseFloat() 함수는 숫자로 아닌 문자가 나올때까지 문자열을 파싱하여 그 지점까지 파싱된 숫자를 반환
 > 그런데 +연산자는 중간에 유효하지 않은 문자가 있으면 그대로 문자열을 NaN 으로 그냥 변환
+
 
 ### 기타 타입
 
@@ -74,16 +84,21 @@ JavaScript는 함수형 프로그래밍도 지원합니다. 함수는 객체이�
 ### 연산자 (Operators)
 
 >문자열에 어떤 수 (또는 다른 값)를 더하면 일단 모두 문자열로 바뀌게 됩니다
-> `'3' + 4 + 5;  // "345"` <br>
-> ` 3 + 4 + '5'; // "75"` <br>
+```
+'3' + 4 + 5;  // "345"
+ 3 + 4 + '5'; // "75"
+```
 
 >이중 등호 (==) 연산자는 서로 다른 타입을 줄 경우 타입 강제 변환을 수행
-> `123 == '123'; // true` <br>
-> `1 == true;    // true` <br>
+```
+123 == '123'; // true
+1 == true;    // true
+```
 
 >타입 강제 변환을 하지 않게 하려면, 삼중 등호 연산자 (===)를 사용
-> `123 === '123'; // false` <br>
-> `1 === true;    // false` <br>
+```123 === '123'; // false
+1 === true;    // false
+```
 
 
 ### 제어 구조
@@ -101,17 +116,20 @@ JavaScript는 함수형 프로그래밍도 지원합니다. 함수는 객체이�
 > for (let property in object) {<br>
 > // object의 항목(property)으로 작업을 실행합니다
 
-&& 와 || 연산자는 첫번째 식을 평가한 결과에 따라서 두번째 식을 평가를 실행하는 단축평가(short-circuit) 논리를 사용합니다. 이는 다음과 같이 객체에 접근하기 전에 null 객체인지, 아닌지를 검사하는데 유용하게 사용될 수 있습니다
-> `var name = o && o.getName();` <br>
-> `var name = cachedName || (cachedName = getName());` <br>
-> `var allowed = (age > 18) ? "yes" : "no";  //삼항 연산` <br>
 
+> && 와 || 연산자는 첫번째 식을 평가한 결과에 따라서 두번째 식을 평가를 실행하는 단축평가(short-circuit) 논리를 사용합니다. 이는 다음과 같이 객체에 접근하기 전에 null 객체인지, 아닌지를 검사하는데 유용하게 사용될 수 있습니다
+```javascript
+var name = o && o.getName();
+var name = cachedName || (cachedName = getName());
+var allowed = (age > 18) ? "yes" : "no";  //삼항 연산
+```
 
-switch 문은 숫자나 문자열을 기반으로 다중 분기
-> `switch(action) { case 'draw':  //문자 ` <br>
-> `switch(a) { case 1:  //숫자` <br>
-> `switch(3+3) { case (1+5):  //표현식. (===)연산자로 비교` <br>
-
+>switch 문은 숫자나 문자열을 기반으로 다중 분기
+```
+switch(action) { case 'draw':  //문자 
+switch(a) { case 1:  //숫자
+switch(3+3) { case (1+5):  //표현식. (===)연산자로 비교
+```
 
 
 ###객체 (Objects)
@@ -122,8 +140,8 @@ Java 의 HashMaps 와 비슷하다
 "이름" 부분은 JavaScript 문자열 입니다. 
 
 빈 객체를 생성하는데 두가지 방법
-> `var obj = new Object();` <br>
-> `var obj = {};  //객체 리터럴 구문 이라 부르며, JSON 구문의 핵심이다.` <br>
+var obj = new Object();
+var obj = {};  //객체 리터럴 구문 이라 부르며, JSON 구문의 핵심이다.
 
 객체의 key는 생성시의 대괄호 표기법(bracket notation)으로 정의될수 있습니다. 그냥 var userPhone = {}; userPhone[phoneType] = 12345. 처럼 표기하는 방법 대신 {[phoneType]: 12345} 와 같은 사용법도 가능
 
@@ -132,10 +150,12 @@ class문을 흔하게 볼 수 있는 C++이나 자바와는 달리 자바스크�
 이로인해 때때로 class 기반 언어에 익숙한 프로그래머들은 혼란을 일으킨다. 
 
 자바스크립트에서는 function을 class로서 사용
+```javascript
+function Person() { }   //클래스 정의
+var person1 = new Person();  //인스턴스 생성
+var person2 = new Person();  //인스턴스 생성
+```
 
-> `function Person() { }   //클래스 정의` <br>
-> `var person1 = new Person();  //인스턴스 생성` <br>
-> `var person2 = new Person();  //인스턴스 생성` <br>
 
 ### 자바스크립트 프로토타입
 
@@ -149,22 +169,83 @@ class문을 흔하게 볼 수 있는 C++이나 자바와는 달리 자바스크�
 > 자바스크립트의 모든 객체는 Object 객체의 프로토타입을 기반으로 확장 되었기때문에 이 연결의 끝은 Object 객체의 프로토타입 Object 다.<br>
 > 즉 **어떠한 객체가 만들어지기 위해 그 객체의 모태가 되는 녀석을 프로토타입**이라고 한다. <br>
 
-function A() {};
-var A = new A();
-console.log(A);
+객체의 생성은 함수로.
+함수 생성 시 생성자 자격부여(new 연산자 사용가능) 및 Prototype Object 생성 및 연결(prototype 사용 가능)
 
-__proto__:  상위에서 물려받은 객체의 프로토타입에 대한 정보. A라는 객체를 만들어내기 위해 사용된 객체원형에 대한 숨겨진 연결
-constructor.prototype : 자신을 원형으로 만들어질 새로운 객체들 즉 하위로 물려줄 연결에 대한 속성
+__proto__:  Prototype Link. 객체(부모/클래스)의 Prototype Object를 참조
+프로토타입 체인 : _proto_ 의 연결된 참조를 통하여, Object의 Prototype Object까지 조회하여 없을 경우, undefined 리턴됨
 
+![](https://miro.medium.com/max/700/1*mwPfPuTeiQiGoPmcAXB-Kg.png)
 
 
 ### 배열 (Arrays)
 
+> 'length' : 항상 배열에서 가장 큰 인덱스보다 하나 더 큰 값으로 존재합니다.
+```javascript
+var a = ["dog", "cat", "hen"];
+a[100] = "fox"; '<br>
+a.length // --> 101'<br>
+typeof(a[90])  //--> undefined
+```
+
+> 반복문
+```javascript
+var i = 0; i < a.length; i++) {
+  console.log(a[i])
+}
+
+for (const currentValue of a) {
+  console.log(currentValue)
+}
+
+a.forEach(function(currentValue, index, array) {
+    console.log(currentValue + " : " + index)
+})
+```
+
+### 함수
+
+```javascript
+function add(x, y) {
+    var total = x + y;
+    return total;
+}
+
+add(); //NaN 
+// undefined에 대해 덧셈을 수행할 수 없습니다
+
+add(2, 3, 4); // 5 
+// 처음의 두 수가 더해집니다. 4는 무시됨
+```
+
+> arguments
+```javascript
+function avg() {
+    var sum = 0;
+    for (var i = 0, j = arguments.length; i < j; i++) {
+        sum += arguments[i];
+    }
+    return sum / arguments.length;
+}
+avg(2, 3, 4, 5); // 3.5
+```
+
+> Rest 파라미터 연산자
+```javascript
+function avg(...args) {
+    var sum = 0;
+    for (let value of args) {
+        sum += value;
+    }
+    return sum / arr.length;
+}
+avg(2, 3, 4, 5); // 3.5
+```
+
+> apply()의 두번째 파라미터 활용. --> 배열을 Rest 파라미터로 변경
+```javascript
+avg.apply(null, [2, 3, 4, 5])
+```
 
 
-> `` <br>
-> `` <br>
-> `` <br>
-> `` <br>
-> `` <br>
-> `` <br>
+
