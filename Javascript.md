@@ -426,6 +426,20 @@ function parentFunc() {
 
 ### 클로져 (Closures)
 
+* 클로져는 함수와 함수에 의해 생성되는 범위 객체를 함께 지칭하는 용어입니다.
+* 클로저는 독립적인 (자유) 변수를 가리키는 함수이다. 또는, 클로저 안에 정의된 함수는 만들어진 환경을 ‘기억한다’.
 
 ```javascript
+function makeAdder(a) {
+  return function(b) {
+    return a + b;
+  };
+}
+var add5 = makeAdder(5);
+var add20 = makeAdder(20);
+add5(6); // 11
+add20(7); // 27
 ```
+
+> Closures 잘못 사용하면 메모리 누수 발생(특히 IE). --> 참조 제거 필요(ex : add5 = null)
+
